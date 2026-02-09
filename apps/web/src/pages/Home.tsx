@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 // apps/web/src/pages/Home.tsx
 
 import { useState, useEffect } from 'react';
@@ -25,13 +24,9 @@ export function Home() {
         customCode: shortCode || undefined,
       });
 
-      // Limpar formulário
       setLongUrl('');
       setShortCode('');
-      
-      // Atualizar lista
       setRefreshKey(prev => prev + 1);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       setError(err.response?.data?.error || 'Erro ao encurtar link');
     } finally {
@@ -40,49 +35,59 @@ export function Home() {
   };
 
   return (
-    <div className="app-container">
-      <div className="left-panel">
-        <div className="form-card">
-          <h2>Novo link</h2>
-          
-          <form onSubmit={handleSubmit}>
-            <div className="input-group">
-              <label>LINK ORIGINAL</label>
-              <input
-                type="url"
-                value={longUrl}
-                onChange={(e) => setLongUrl(e.target.value)}
-                placeholder="www.exemplo.com.br"
-                required
-              />
-            </div>
-
-            <div className="input-group">
-              <label>LINK ENCURTADO</label>
-              <input
-                type="text"
-                value={shortCode}
-                onChange={(e) => setShortCode(e.target.value)}
-                placeholder="brev.ly/"
-                pattern="[a-zA-Z0-9-_]*"
-              />
-            </div>
-
-            {error && (
-              <div className="error-message">
-                {error}
-              </div>
-            )}
-
-            <button type="submit" disabled={loading}>
-              {loading ? 'Salvando...' : 'Salvar link'}
-            </button>
-          </form>
+    <>
+      {/* HEADER COM LOGO */}
+      <div className="app-header">
+        <div className="app-logo">
+          <span className="app-logo-icon">🔗</span>
+          <span>brev.ly</span>
         </div>
       </div>
 
-      <div className="right-panel">
-        <div className="links-card">
+      <div className="app-container">
+        {/* PAINEL ESQUERDO */}
+        <div className="left-panel">
+          <div className="form-card">
+            <h2>Novo link</h2>
+            
+            <form onSubmit={handleSubmit}>
+              <div className="input-group">
+                <label>LINK ORIGINAL</label>
+                <input
+                  type="url"
+                  value={longUrl}
+                  onChange={(e) => setLongUrl(e.target.value)}
+                  placeholder="https://exemplo.com"
+                  required
+                />
+              </div>
+
+              <div className="input-group">
+                <label>LINK ENCURTADO</label>
+                <input
+                  type="text"
+                  value={shortCode}
+                  onChange={(e) => setShortCode(e.target.value)}
+                  placeholder="brev.ly/"
+                  pattern="[a-zA-Z0-9-_]*"
+                />
+              </div>
+
+              {error && (
+                <div className="error-message">
+                  {error}
+                </div>
+              )}
+
+              <button type="submit" disabled={loading}>
+                {loading ? 'Salvando...' : 'Salvar link'}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {/* PAINEL DIREITO */}
+        <div className="right-panel">
           <div className="links-header">
             <h2>Meus links</h2>
             <button className="export-btn">
@@ -93,23 +98,21 @@ export function Home() {
           <LinksTable key={refreshKey} />
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
 // ============================================
-// COMPONENTE DA TABELA (SEPARADO)
+// COMPONENTE DA TABELA
 // ============================================
 
 function LinksTable() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [links, setLinks] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // ✅ DECLARAR loadLinks ANTES de usar
   const loadLinks = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/links?limit=10`);
+      const response = await axios.get(`${API_URL}/api/links?limit=50`);
       setLinks(response.data.links);
     } catch (error) {
       console.error('Erro ao carregar links:', error);
@@ -118,7 +121,6 @@ function LinksTable() {
     }
   };
 
-  // ✅ AGORA pode chamar loadLinks
   useEffect(() => {
     loadLinks();
   }, []);
@@ -181,6 +183,7 @@ function LinksTable() {
                 <button 
                   className="delete-btn"
                   onClick={() => handleDelete(link.id)}
+                  title="Remover"
                 >
                   🗑️
                 </button>
