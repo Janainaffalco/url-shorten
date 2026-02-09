@@ -1,0 +1,40 @@
+// apps/api/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Link {
+  id        String   @id @default(cuid())
+  shortCode String   @unique
+  longUrl   String
+  title     String?  // Título opcional do link
+  clicks    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Rastreamento de acessos
+  accesses  Access[]
+  
+  @@index([shortCode])
+}
+
+model Access {
+  id        String   @id @default(cuid())
+  linkId    String
+  link      Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  
+  // Metadata do acesso
+  ipAddress String?
+  userAgent String?
+  referer   String?
+  
+  accessedAt DateTime @default(now())
+  
+  @@index([linkId, accessedAt])
+}
