@@ -1,4 +1,4 @@
-// apps/api/prisma/schema.prisma
+// server/prisma/schema.prisma
 
 generator client {
   provider = "prisma-client-js"

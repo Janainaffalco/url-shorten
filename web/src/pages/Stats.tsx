@@ -35,7 +35,7 @@ export function Stats() {
 
   const loadStats = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/links/${id}/stats`);
+      const response = await axios.get(`${API_URL}/server/links/${id}/stats`);
       setStats(response.data);
     } catch (error) {
       console.error('Erro ao carregar estatísticas:', error);

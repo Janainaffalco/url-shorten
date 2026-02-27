@@ -270,16 +270,3 @@ tbody tr:hover {
     display: none;
   }
 }
-```
-
----
-
-## 📁 Estrutura Final dos Arquivos CSS
-```
-apps/web/src/pages/
-├── Home.tsx
-├── Home.css       ✅ (já criado antes)
-├── Links.tsx
-├── Links.css      ✅ (criar este agora)
-├── Stats.tsx
-└── Stats.css      ✅ (criar este também)

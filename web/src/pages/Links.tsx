@@ -27,7 +27,7 @@ export function Links() {
 
   const loadLinks = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/links?limit=50`);
+      const response = await axios.get(`${API_URL}/server/links?limit=50`);
       setLinks(response.data.links);
     } catch (error) {
       console.error('Erro ao carregar links:', error);
@@ -40,7 +40,7 @@ export function Links() {
     if (!confirm('Tem certeza que deseja remover este link?')) return;
 
     try {
-      await axios.delete(`${API_URL}/api/links/${id}`);
+      await axios.delete(`${API_URL}/server/links/${id}`);
       setLinks(links.filter(link => link.id !== id));
     } catch (error) {
       alert('Erro ao remover link');

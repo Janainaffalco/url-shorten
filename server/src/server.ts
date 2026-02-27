@@ -16,7 +16,7 @@ app.use(express.json());
 // CRUD: Criar Link
 // ============================================
 
-app.post('/api/links', async (req, res) => {
+app.post('/server/links', async (req, res) => {
   try {
     const { url, title, customCode } = req.body;
     
@@ -74,7 +74,7 @@ app.post('/api/links', async (req, res) => {
 // CRUD: Listar Links (com paginação)
 // ============================================
 
-app.get('/api/links', async (req, res) => {
+app.get('/server/links', async (req, res) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -117,7 +117,7 @@ app.get('/api/links', async (req, res) => {
 // CRUD: Buscar Link por ID
 // ============================================
 
-app.get('/api/links/:id', async (req, res) => {
+app.get('/server/links/:id', async (req, res) => {
   try {
     const { id } = req.params;
     
@@ -147,7 +147,7 @@ app.get('/api/links/:id', async (req, res) => {
 // CRUD: Remover Link
 // ============================================
 
-app.delete('/api/links/:id', async (req, res) => {
+app.delete('/server/links/:id', async (req, res) => {
   try {
     const { id } = req.params;
     
@@ -179,7 +179,7 @@ app.delete('/api/links/:id', async (req, res) => {
 // RELATÓRIO: Estatísticas de um Link
 // ============================================
 
-app.get('/api/links/:id/stats', async (req, res) => {
+app.get('/server/links/:id/stats', async (req, res) => {
   try {
     const { id } = req.params;
     
@@ -310,7 +310,7 @@ app.get('/:shortCode', async (req, res) => {
 // HEALTH CHECK
 // ============================================
 
-app.get('/api/health', (req, res) => {
+app.get('/server/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
@@ -325,11 +325,11 @@ app.listen(PORT, () => {
   ✅ API rodando em http://localhost:${PORT}
   
   📚 Endpoints:
-  POST   /api/links          - Criar link
-  GET    /api/links          - Listar links
-  GET    /api/links/:id      - Buscar link
-  DELETE /api/links/:id      - Remover link
-  GET    /api/links/:id/stats - Estatísticas
+  POST   /server/links          - Criar link
+  GET    /server/links          - Listar links
+  GET    /server/links/:id      - Buscar link
+  DELETE /server/links/:id      - Remover link
+  GET    /server/links/:id/stats - Estatísticas
   GET    /:shortCode         - Redirecionar
   `);
 });
